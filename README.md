@@ -29,21 +29,28 @@ Alert --> LLM Agent (Llama 3.3 70B) --> Tool Calls --> Observe --> Reason --> Ve
               +-- get_dependencies -----------+
 ```
 
-## Results
-
-| Method | Service Accuracy |
-|--------|-----------------|
-| **Agent (Llama 3.3 70B)** | **90%** |
-| Random baseline | 10% |
-| Most-errors heuristic | 0% |
-| Slowest-service heuristic | 0% |
-
-- **Overall Accuracy:** 90% (9/10 scenarios correct)
-- **Avg tool calls per investigation:** 4.1
-- **Avg investigation time:** 28s
-- **Total cost:** $0.00 (Groq free tier)
-
-The agent correctly identifies root cause services even when errors manifest in downstream services (symptom vs. cause distinction), and correctly identifies benign version changes that cause no anomaly.
+## Results                                                                                                  
+                                                                                                              
+  | Method | Service Accuracy |                                                                               
+  |--------|-----------------|                                                                                
+  | **Agent (Llama 3.3 70B)** | **90%** |                                                                     
+  | Random baseline | 10% |                                                                                   
+  | Most-errors heuristic | 0% |                                                                              
+  | Slowest-service heuristic | 0% |                                                                          
+                                                                                                              
+  - **Overall Accuracy:** 90% (9/10 scenarios correct)                                                        
+  - **Avg tool calls per investigation:** 4.1                                                                 
+  - **Avg investigation time:** 28s                                                                           
+  - **Total cost:** $0.00 (Groq free tier)                                                                    
+                                                                                                              
+  The agent correctly identifies root cause services even when errors manifest in downstream services (symptom
+   vs. cause distinction), and correctly identifies benign version changes that cause no anomaly.             
+                                                                                                              
+### Error Analysis                                                                                          
+  
+  The single misclassified scenario (`ts-order-service_mongodb_4.4.15`) is labeled "no anomaly" in the ground 
+  truth, but the raw dataset contains 2 error traces out of 86 total (2.3% error rate) and 2 WARN-level log
+  entries. The agent followed its evidence correctly — it found a version change correlated with real errors and flagged it. This highlights a ground truth noise issue in the benchmark rather than a reasoning failure.
 
 ## Notebooks
 
